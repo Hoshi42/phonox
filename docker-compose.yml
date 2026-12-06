@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "0.0.0.0:5432:5432"
+      - "0.0.0.0:15432:5432"
     volumes:
       - phonox_db_data:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -43,8 +43,6 @@ services:
       DB_RETRY_DELAY: ${DB_RETRY_DELAY:-2}
       DB_MAX_RETRY_DELAY: ${DB_MAX_RETRY_DELAY:-30}
     volumes:
-      - ./backend:/app/backend
-      - ./tests:/app/tests
       - phonox_uploads:/app/uploads
     depends_on:
       db:
@@ -63,10 +61,6 @@ services:
       - "0.0.0.0:5173:5173"
     environment:
       VITE_API_URL: ${VITE_API_URL}
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-      - /app/.vite
     depends_on:
       - backend
     networks:

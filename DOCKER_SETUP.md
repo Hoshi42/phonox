@@ -33,18 +33,23 @@ docker-compose logs -f frontend   # Frontend logs
 ## Development Workflow
 
 ### Hot Reload
-Both services are configured with hot reload enabled:
-- **Backend**: Uvicorn with `--reload` flag watches `./backend` directory
-- **Frontend**: Vite dev server watches `./frontend` directory
+The main Compose setup runs backend and frontend code from their images. Rebuild
+and recreate the affected service after changing its source:
 
-Make changes to source code and they'll automatically reload in the containers.
+```bash
+docker compose up -d --build backend frontend
+```
+
+For frontend hot reload on a local Docker host, see `docker-compose.preview.yml`.
+Bind mounts resolve paths on the Docker host, so that preview requires the
+checkout to be accessible at the mounted path on that host.
 
 ### Running Tests
 
 #### Backend Unit Tests
-```bash
-docker-compose exec backend python -m pytest tests/ -v
-```
+The main backend image does not include the `tests/` directory. Run the tests
+from the checkout in a Python environment with the project dependencies, or use
+a development container with the tests available on the Docker host.
 
 #### Backend Type Checking
 ```bash
@@ -59,9 +64,9 @@ docker-compose exec frontend npm run test:e2e
 ### Database & Files
 - **PostgreSQL database**: Managed by Docker Compose
   - Container: `phonox_db`
-  - Data volume: `./data/postgres/data` (persistent storage)
+  - Data volume: `phonox_db_data` (persistent storage)
   - Connection: `postgresql://phonox:phonox123@db:5432/phonox`
-- **Image uploads**: Stored in `./data/uploads` (persistent)
+- **Image uploads**: Stored in the `phonox_uploads` volume (persistent)
 - All data persists between container restarts
 - Database backed up automatically in local filesystem
 
@@ -101,25 +106,24 @@ docker-compose up -d backend           # Restart backend
 **phonox_backend** (Python 3.12-slim)
 - FastAPI application
 - Port: 8000
-- Volume mounts: `./backend`, `./data/uploads`
+- Volume mount: `phonox_uploads` at `/app/uploads`
 - Database: Connects to `phonox_db` container
 - Healthcheck: Curl to `/health` endpoint
-- Auto-reload: Enabled
+- Source code: Included in the image; rebuild after changes
 
 **phonox_frontend** (Node 20-alpine)
-- Vite React dev server
+- Vite production preview server
 - Port: 5173
-- Volume mounts: `./frontend`, `node_modules`
+- Source code and dependencies: Included in the image
 - Healthcheck: Wget to root path
-- Auto-reload: Enabled
 
 **phonox_db** (PostgreSQL 15-alpine)
 - PostgreSQL database server
-- Port: 5432 (internal only, not exposed to host)
+- Port: 5432 in the Docker network, 15432 on the host
 - Database: `phonox`
 - User: `phonox`
 - Password: `phonox123` (change for production!)
-- Volume mount: `./data/postgres/data` (persistent storage)
+- Volume mount: `phonox_db_data` (persistent storage)
 - Healthcheck: pg_isready command
 
 ### Network
@@ -130,7 +134,7 @@ docker-compose up -d backend           # Restart backend
 - Host access:
   - Frontend UI: `http://localhost:5173`
   - Backend API: `http://localhost:8000`
-  - Database: Not exposed (internal only)
+  - Database: `localhost:15432`
 
 ## Troubleshooting
 
@@ -150,7 +154,7 @@ docker-compose down
 # Find what's using the port (macOS/Linux)
 lsof -i :8000    # Backend
 lsof -i :5173    # Frontend
-lsof -i :5432    # PostgreSQL (if exposed)
+lsof -i :15432   # PostgreSQL
 ```
 
 ### Database connection issues

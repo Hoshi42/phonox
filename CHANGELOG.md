@@ -4,6 +4,12 @@
 ### Fixed
 - **Small barcodes were not decoded** (`backend/agent/barcode_decoder.py`) — a blurry barcode in the corner of a large photo (e.g. the back cover of Madonna – Like a Virgin) was missed, so the barcode came from the LLM, which read only 11 digits and was discarded. The decoder now locates stripe-like regions and decodes them at several scales before falling back to the tile scan. Covered by `tests/unit/test_barcode_decoder.py`.
 
+## [2.8.1] - 2026-12-06 - Docker image-based deployment
+
+### Changed
+- **Docker Compose deployment** (`docker-compose.yml`, `DOCKER_SETUP.md`) — backend and frontend use code from their images instead of host bind mounts, allowing deployment to remote Docker hosts. Rebuild images after source changes; backend tests are no longer mounted into the container.
+- **PostgreSQL host port** (`docker-compose.yml`) — exposes port 15432 on the Docker host; container connections continue to use `db:5432`.
+
 ## [2.8.0] - 2026-11-26 - Favorites
 
 ### Added
