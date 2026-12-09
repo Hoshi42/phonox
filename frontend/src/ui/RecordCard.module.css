@@ -150,3 +150,39 @@
 .list.withToggle {
   padding-right: 44px;
 }
+
+.listen {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.38);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.listItem .listen {
+  top: 50%;
+  transform: translateY(-50%);
+  left: auto;
+  right: 36px;
+  background: none;
+  backdrop-filter: none;
+  color: var(--text-subtle);
+}
+
+.list.withListen {
+  padding-right: 44px;
+}
+
+.list.withToggle.withListen {
+  padding-right: 80px;
+}
+
+.list .value {
+  white-space: nowrap;
+}

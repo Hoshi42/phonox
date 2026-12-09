@@ -22,6 +22,7 @@ The **Collection** tab shows all records saved for the selected profile. You can
 - Sort by artist, title, year, value, date added or favorites first, and switch between grid and list
 - Filter by artist, genre, decade or favorites only (from the shelves, the heart button next to the search, or the **Discover** tab)
 - Mark records as favorites with the heart on a record card or in the record sheet; favorites also get their own shelf on the Collection tab
+- Open an album on Spotify with the headphones button on its card in grid, list or shelf views; the button appears when a Spotify link is available
 - Open a record to view or edit it, move it to another profile or remove it
 - Generate analysis reports and export a CSV from the **Profile** tab
 

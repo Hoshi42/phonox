@@ -4,6 +4,11 @@
 ### Fixed
 - **Small barcodes were not decoded** (`backend/agent/barcode_decoder.py`) — a blurry barcode in the corner of a large photo (e.g. the back cover of Madonna – Like a Virgin) was missed, so the barcode came from the LLM, which read only 11 digits and was discarded. The decoder now locates stripe-like regions and decodes them at several scales before falling back to the tile scan. Covered by `tests/unit/test_barcode_decoder.py`.
 
+## [2.9.0] - 2026-12-09 - Spotify links in collection
+
+### Added
+- **Spotify shortcut** (`frontend/src/ui/RecordCard.tsx`) — records with a Spotify link show a headphones button in the grid, list and collection shelves, opening the album on Spotify.
+
 ## [2.8.1] - 2026-12-06 - Docker image-based deployment
 
 ### Changed

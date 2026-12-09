@@ -30,9 +30,13 @@ export default function RecordCard({ record, layout = 'grid', shelf = false, onO
   const artist = record.artist || 'Unknown artist'
   const meta = [record.year, formatEuro(recordValue(record))].filter(Boolean).join(' · ')
   const favorite = Boolean(record.is_favorite)
-  const className = [styles.card, layout === 'list' ? styles.list : '', onToggleFavorite ? styles.withToggle : '']
-    .filter(Boolean)
-    .join(' ')
+  const spotifyUrl = record.spotify_url
+  const className = [
+    styles.card,
+    layout === 'list' ? styles.list : '',
+    onToggleFavorite ? styles.withToggle : '',
+    spotifyUrl ? styles.withListen : '',
+  ].filter(Boolean).join(' ')
 
   return (
     <div className={`${styles.item} ${shelf ? styles.shelf : ''} ${layout === 'list' ? styles.listItem : ''}`}>
@@ -50,6 +54,18 @@ export default function RecordCard({ record, layout = 'grid', shelf = false, onO
         </span>
         {layout === 'list' && <span className={styles.value}>{formatEuro(recordValue(record))}</span>}
       </button>
+      {spotifyUrl && (
+        <a
+          className={styles.listen}
+          href={spotifyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Listen to ${title} on Spotify`}
+          title="Open on Spotify"
+        >
+          <Icon name="headphones" size={18} />
+        </a>
+      )}
       {onToggleFavorite && (
         <button
           type="button"
