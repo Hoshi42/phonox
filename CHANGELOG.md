@@ -1,7 +1,11 @@
 # Changelog
-## [Unreleased]
+## [2.10.0] - 2026-12-16 - Covers and clickable links in chat
+
+### Added
+- **Cover thumbnails in chat** (`backend/agent/chat_agent.py`, `frontend/src/components/ChatPanel.tsx`) — `query_collection` returns each record's first cover as markdown (`![cover](/api/register/images/<id>)`); the chat renders `img` with the backend base URL as a small thumbnail. Both system prompts tell the agent to keep these covers and URLs verbatim.
 
 ### Fixed
+- **Links in chat were not clickable** (`frontend/src/components/ChatPanel.tsx`) — bare URLs (e.g. Spotify links from `query_collection`) are now converted to autolinks, and all chat links open in a new tab.
 - **Small barcodes were not decoded** (`backend/agent/barcode_decoder.py`) — a blurry barcode in the corner of a large photo (e.g. the back cover of Madonna – Like a Virgin) was missed, so the barcode came from the LLM, which read only 11 digits and was discarded. The decoder now locates stripe-like regions and decodes them at several scales before falling back to the tile scan. Covered by `tests/unit/test_barcode_decoder.py`.
 
 ## [2.9.0] - 2026-12-09 - Spotify links in collection

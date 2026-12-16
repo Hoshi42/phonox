@@ -301,8 +301,13 @@ def query_collection(
             review_str = " ⚠ needs review" if r.needs_review else ""
             notes_str = f"\n  📝 {r.user_notes[:120]}" if r.user_notes else ""
             spotify_str = f"\n  🎵 {r.spotify_url}" if r.spotify_url else ""
+            cover_str = (
+                f"![cover](/api/register/images/{r.images[0].id}) "
+                if getattr(r, "images", None)
+                else ""
+            )
             lines.append(
-                f"• {r.artist or '?'} – {r.title or '?'}{year_str}{genres_str}"
+                f"• {cover_str}{r.artist or '?'} – {r.title or '?'}{year_str}{genres_str}"
                 f"{label_str}{cat_str}{cond_str} — {value}{review_str}"
                 f"{notes_str}{spotify_str}"
             )
@@ -504,7 +509,10 @@ def _record_system_prompt(meta: dict) -> str:
         "  barcode, condition, notes (searches user_notes text), needs_review, user_tag,\n"
         "  year_from/year_to, value_min/value_max\n"
         "- Sort with sort_by (value/year/artist/title/label/created_at) + sort_order (asc/desc)\n"
-        "- Results are capped at 50 — tell the user to narrow the search if truncated\n\n"
+        "- Results are capped at 50 — tell the user to narrow the search if truncated\n"
+        "- Results may contain cover images as markdown (![cover](/api/register/images/ID)) "
+        "and URLs; keep them verbatim in your answer so the chat can display covers and "
+        "clickable links\n\n"
         "Current record (always up to date — treat as ground truth):\n"
         f"- Artist: {meta.get('artist') or 'Unknown'}\n"
         f"- Title: {meta.get('title') or 'Unknown'}\n"
@@ -543,7 +551,10 @@ def _general_system_prompt() -> str:
         "  barcode, condition, notes (searches user_notes text), needs_review, user_tag,\n"
         "  year_from/year_to, value_min/value_max\n"
         "- Sort with sort_by (value/year/artist/title/label/created_at) + sort_order (asc/desc)\n"
-        "- Results are capped at 50 — tell the user to narrow the search if truncated\n\n"
+        "- Results are capped at 50 — tell the user to narrow the search if truncated\n"
+        "- Results may contain cover images as markdown (![cover](/api/register/images/ID)) "
+        "and URLs; keep them verbatim in your answer so the chat can display covers and "
+        "clickable links\n\n"
         "Use tools proactively when the user asks about prices, record details, "
         "or their collection. Keep responses concise and conversational.\n\n"
         "Quiz follow-up rules:\n"

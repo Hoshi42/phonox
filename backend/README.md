@@ -212,7 +212,7 @@ A separate **LangGraph ReAct agent** handles the `/api/v1/chat` endpoint. It run
 |------|---------|
 | `web_search` | Tavily/DuckDuckGo search for vinyl history, pressings, labels |
 | `search_vinyl_prices` | Market pricing lookup for a specific artist + title |
-| `query_collection` | Query `vinyl_records` table — full-schema filtering, sorting, count/stats |
+| `query_collection` | Query `vinyl_records` table — full-schema filtering, sorting, count/stats; results include cover image markdown and Spotify links |
 | `quiz_collection` | Generate multiple-choice quizzes from the user's collection |
 
 ### `query_collection` parameters

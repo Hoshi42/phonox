@@ -21,10 +21,34 @@
  */
 
 import { useState, useRef, useEffect, forwardRef, useImperativeHandle } from 'react'
-import ReactMarkdown from 'react-markdown'
+import ReactMarkdown, { type Components } from 'react-markdown'
 import { QuizCard, QuizData } from './QuizCard'
 import { fetchWithTimeout, TIMEOUT_PRESETS } from '../api/fetchWithTimeout'
+import { API_BASE } from '../config'
 import styles from './ChatPanel.module.css'
+
+// Wrap bare URLs in <...> so CommonMark renders them as clickable autolinks.
+function linkifyBareUrls(text: string): string {
+  return text.replace(/(^|\s)(https?:\/\/[^\s<>]+)/g, (_m, lead: string, url: string) => {
+    const trailing = url.match(/[.,;:!?)]+$/)?.[0] ?? ''
+    return `${lead}<${url.slice(0, url.length - trailing.length)}>${trailing}`
+  })
+}
+
+const markdownComponents: Components = {
+  a: ({ href, children }) => (
+    <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+  ),
+  // Record covers come back as relative /api/... paths served by the backend
+  img: ({ src, alt }) => (
+    <img
+      src={src?.startsWith('/') ? `${API_BASE}${src}` : src}
+      alt={alt ?? ''}
+      loading="lazy"
+      style={{ maxWidth: 120, maxHeight: 120, borderRadius: 6, display: 'block', margin: '4px 0' }}
+    />
+  ),
+}
 
 // Constants for chat history management
 const MAX_MESSAGE_PAIRS = 10 // Keep last 10 message pairs (prompt + response)
@@ -597,7 +621,7 @@ The vinyl card has been updated with all the details. You can edit any informati
               {(message.role === 'assistant' || message.role === 'system') ? (
                 <>
                   <div className={styles.markdown}>
-                    <ReactMarkdown>{message.content}</ReactMarkdown>
+                    <ReactMarkdown components={markdownComponents}>{linkifyBareUrls(message.content)}</ReactMarkdown>
                   </div>
                   {message.quizData && (
                     <QuizCard

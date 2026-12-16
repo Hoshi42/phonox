@@ -115,6 +115,8 @@ The AI can search your vinyl register with natural language. Examples:
 | "Find records where I noted 'signed'" | Full-text search in your notes |
 | "Show me records sorted by year, oldest first" | Custom sort |
 
+Results include a cover thumbnail for each record (when it has a photo) and clickable links, e.g. to Spotify.
+
 Filters can be combined freely: *"Show me jazz records from the 80s in excellent condition worth over €50"*.
 
 ## Chat Integration
