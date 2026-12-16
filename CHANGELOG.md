@@ -1,4 +1,9 @@
 # Changelog
+## [2.10.1] - 2026-12-16 - Remote NAS deployment
+
+### Changed
+- **Remote Docker deployment** (`docker-compose.yml`, `DOCKER_SETUP.md`) — removed the `init.sql` bind mount from the database service, since it resolves on the remote host and breaks deployments via a Docker context (`docker --context <name> compose up -d --build`). It only created the unused `uuid-ossp` extension. `DOCKER_SETUP.md` documents the SSH context workflow.
+
 ## [2.10.0] - 2026-12-16 - Covers and clickable links in chat
 
 ### Added

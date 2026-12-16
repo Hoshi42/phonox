@@ -30,6 +30,20 @@ docker-compose logs -f frontend   # Frontend logs
 - **API Docs**: http://localhost:8000/docs
 - **Backend Health**: http://localhost:8000/health
 
+## Deploying to a Remote Docker Host (e.g. NAS)
+
+Build and run on the NAS from your workstation with a Docker context over SSH
+(key-based login required, the user must be allowed to use Docker):
+
+```bash
+docker context create nas --docker "host=ssh://USER@NAS_IP"
+docker --context nas compose up -d --build
+```
+
+Set `VITE_API_URL=http://NAS_IP:8000` in `.env`. The compose file has no bind
+mounts, because those would resolve on the NAS. Database and uploads are volumes
+on the NAS; move existing data with `scripts/backup.sh` and `scripts/restore.sh`.
+
 ## Development Workflow
 
 ### Hot Reload
